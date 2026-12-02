@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El pedido imposible</title>
+<style>
+:root{--bg:#eef2ff;--card:#fff;--tx:#1b2240;--mu:#667;--ac:#0b3a9a;--bd:#d5d9e6;--ok:#1e8e4e;--okb:#ddf7e7;--ko:#c0392b;--kob:#fde8e6;--sel:#fff0c2;--selb:#e6a100;--bub:#fff6d9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162a;--card:#1c2240;--tx:#eef0fa;--mu:#9aa3c7;--ac:#8fb0ff;--bd:#38406a;--ok:#5fd18a;--okb:#16352a;--ko:#ff8b7d;--kob:#42201e;--sel:#4a3d12;--bub:#3a3418}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;font-size:16px}
+.w{max-width:800px;margin:0 auto;padding:16px 12px 40px}
+h1{margin:0;font-size:1.8rem;color:var(--ac);text-align:center}
+h2{margin:0 0 6px;color:var(--ac)}
+.sub{text-align:center;color:var(--mu);margin-bottom:10px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0}
+button,input,select{font:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10163a}}
+.btn.alt{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn.big{width:100%;font-size:1.15rem;padding:14px;margin-top:10px}
+input,select{width:100%;padding:11px;border:2px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:1rem}
+input.ok,select.ok{border-color:var(--ok);background:var(--okb)}
+input.ko,select.ko{border-color:var(--ko);background:var(--kob)}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px;flex-wrap:wrap}
+.pb{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}
+.pb i{display:block;height:100%;background:var(--ac);transition:width .4s}
+.boss{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px}
+.face{font-size:2.5rem;line-height:1}
+.bub{background:var(--bub);border:2px solid var(--bd);border-radius:14px;padding:9px 13px;flex:1;min-height:54px}
+.doc{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.blk,.slot{text-align:left;background:var(--card);color:var(--tx);border:3px solid var(--bd);border-radius:12px;padding:9px 11px;min-height:78px}
+.blk{cursor:pointer}
+.blk b,.slot b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ac);margin-bottom:3px}
+.blk.empty span{color:var(--mu);font-style:italic}
+.wide{grid-column:1/-1}
+.blk.sel{background:var(--sel);border-color:var(--selb)}
+.blk.ok,.slot.fill{background:var(--okb);border-color:var(--ok)}
+.blk.ko{background:var(--kob);border-color:var(--ko)}
+.slot{border-style:dashed;cursor:pointer}
+.slot.fill{border-style:solid}
+.slot .ph{color:var(--mu);font-style:italic}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-height:44px;padding:10px;border:2px dashed var(--bd);border-radius:12px}
+.chip{background:var(--ac);color:#fff;border-radius:10px;padding:7px 11px;cursor:grab;user-select:none;font-size:.95rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip{color:#10163a}}
+.chip.sel{outline:4px solid var(--selb)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fg label{font-size:.85rem;font-weight:700;color:var(--ac);display:block;margin-bottom:3px}
+.fg .fix{font-size:.82rem;color:var(--ko);margin-top:2px}
+.mail{background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:12px;font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+.fb{margin-top:10px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.score{font-size:2.3rem;font-weight:800;color:var(--ac);text-align:center}
+.big1{font-size:3rem;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
+.hid{display:none!important}
+.cardq{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.5rem;font-weight:800;border:4px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0;background:var(--card)}
+.cardq.ok{background:var(--okb);border-color:var(--ok)}.cardq.ko{background:var(--kob);border-color:var(--ko)}
+.msg{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:90%}
+.msg.v{background:var(--bg);border:2px solid var(--bd)}.msg.u{background:var(--okb);border:2px solid var(--ok);margin-left:auto}
+#opts .opt{display:block;width:100%;text-align:left;margin:6px 0}
+ol.l{padding-left:22px}
+.cf{position:fixed;top:-30px;font-size:1.8rem;animation:fall 2.2s linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (max-width:560px){.doc,.fg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>📦 El pedido imposible</h1>
+<div class="sub">4 pruebas para demostrar que dominas el contenido del pedido</div>
+
+<div id="start" class="card">
+<div class="boss"><div class="face">🧑‍💼</div><div class="bub">Soy tu jefe de compras. Hoy tienes que superar <b>4 pruebas</b>: clasificar datos, decidir a toda velocidad, cazar errores contrarreloj y llevar una llamada de compras. ¡Sin chuletas! 😈</div></div>
+<p>🖱️ <b>Arrastra</b> · ⚡ <b>decide</b> · ⏱️ <b>corre</b> · 📞 <b>negocia</b></p>
+<input id="nm" placeholder="¿Cómo te llamas?" maxlength="30" style="margin:6px 0">
+<button class="btn big" id="go">¡Empezar! 🚀</button>
+</div>
+
+<div id="game" class="hid">
+<div class="top"><span id="who"></span><span id="lvl"></span><span id="sc"></span></div>
+<div class="pb"><i id="pr" style="width:0"></i></div>
+<div class="boss"><div class="face" id="face">🧑‍💼</div><div class="bub" id="bub"></div></div>
+<div class="card" id="stage"></div>
+</div>
+
+<div id="end" class="card hid">
+<div class="big1" id="stars"></div>
+<div class="score" id="final"></div>
+<p style="text-align:center;font-weight:700" id="msg"></p>
+<h3>🧠 Los 8 elementos mínimos del pedido</h3>
+<ol class="l">
+<li>🏢 Datos del comprador</li><li>🔢 Número de orden</li><li>📅 Fecha de expedición</li><li>📝 Referencias</li><li>🏭 Datos del vendedor</li><li>🚚 Dirección de entrega (solo si es distinta al domicilio)</li><li>🛒 Artículos (referencia, descripción, cantidad, precio unitario)</li><li>💶 Condiciones comerciales</li>
+</ol>
+<button class="btn big" id="again">Jugar otra vez 🔁</button>
+</div>
+</div>
+
+<script>
+var LAB={comprador:"🏢 Datos del comprador",orden:"🔢 Número de orden",fecha:"📅 Fecha de expedición",refs:"📝 Referencias",vendedor:"🏭 Datos del vendedor",entrega:"🚚 Dirección de entrega",articulos:"🛒 Artículos",condiciones:"💶 Condiciones comerciales"};
+var BASE={comprador:"Bodegas Rio S.L. · B-09853344 · Calle Rioja nº 17, 26001 Logroño (La Rioja, España)",orden:"Pedido n.º 3001/2020",fecha:"01/08/2020",refs:"Solicitado por teléfono a D. Juan (dpto. de ventas)",vendedor:"Don Tapón S.A. · A-48576509 · Calle Corcho s/n, 11300 Jerez de la Frontera (Cádiz)",entrega:"(la misma que el domicilio del comprador)",articulos:"30005432 · Tapones corcho GS · 250 ud · 0,50 €/ud<br>30005433 · Tapones corcho EST · 1.505 ud · 0,15 €/ud",condiciones:"Descuento 8 % · Embalajes y portes a cargo del comprador · Confirming a 60 días/fecha factura (Banco Santander)"};
+var S={lv:0,pts:0,name:"",T:null,left:0},au=null;
+function $(x){return document.getElementById(x)}
+function snd(f,d){try{au=au||new (window.AudioContext||window.webkitAudioContext)();var o=au.createOscillator(),g=au.createGain();o.frequency.value=f;o.connect(g);g.connect(au.destination);g.gain.value=.08;o.start();o.stop(au.currentTime+d)}catch(e){}}
+function confetti(){var e=["🎉","⭐","✨","📦","🎊"];for(var k=0;k<24;k++){var s=document.createElement("span");s.className="cf";s.textContent=e[k%5];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),3000)}}
+function say(f,h){$("face").textContent=f;$("bub").innerHTML=h}
+function hud(){$("sc").textContent="⭐ "+S.pts;$("lvl").textContent="Prueba "+(S.lv+1)+"/4";$("pr").style.width=(S.lv/4*100)+"%"}
+function clr(){if(S.T){clearInterval(S.T);S.T=null}}
+function timer(sec,el,end){clr();var t=sec;S.left=t;el.textContent="⏱️ "+t+" s";S.T=setInterval(function(){t--;S.left=t;el.textContent="⏱️ "+t+" s";if(t<=0){clr();end()}},1000)}
+function shuf(a){return a.map(function(x){return [Math.random(),x]}).sort(function(a,b){return a[0]-b[0]}).map(function(x){return x[1]})}
+function intro(i){document.onkeydown=null;S.lv=i;hud();var L=LV[i];say("🧑‍💼",L.say);$("stage").innerHTML="<h2>"+L.t+"</h2><p>"+L.d+'</p><button class="btn big" id="st">¡Vamos! ▶</button>';$("st").onclick=L.run}
+function result(p,msg){clr();p=Math.max(0,Math.round(p));S.pts+=p;hud();confetti();snd(660,.12);$("stage").innerHTML='<div class="score">+'+p+' puntos</div><p style="text-align:center">'+msg+'</p><button class="btn big" id="nx">'+(S.lv<3?"Siguiente prueba →":"Ver resultado 🏁")+"</button>";$("nx").onclick=function(){S.lv<3?intro(S.lv+1):fin()}}
+function mk(o){var h="";Object.keys(LAB).forEach(function(k){var v=(k in o)?o[k]:BASE[k],e=v===null;h+='<button class="blk'+(e?" empty":"")+(k==="articulos"||k==="condiciones"?" wide":"")+'" data-k="'+k+'"><b>'+LAB[k]+"</b><span>"+(e?"— vacío —":v)+"</span></button>"});return h}
+
+/* PRUEBA 1: arrastrar */
+function l1(){
+var CH=[["comprador","CIF B-09853344 de Bodegas Rio (quien compra)"],["orden","Nº 3001/2020"],["fecha","01/08/2020"],["refs","Pedido hecho por teléfono a D. Juan"],["vendedor","Don Tapón S.A. · A-48576509 (quien vende)"],["entrega","Almacén 2, Pol. Sur, 26006 Logroño (distinto del domicilio)"],["articulos","250 ud tapones GS · ref. 30005432 · 0,50 €/ud"],["condiciones","Descuento 8 % y pago por confirming a 60 días"]];
+var ch=shuf(CH),sel=null,ok=0,bad=0,done=false;
+var h='<div class="top"><span id="tm"></span><span id="pg"></span></div><p>Arrastra cada dato a su elemento del pedido (o toca el dato y luego el hueco). Fallar resta puntos.</p><div class="pool" id="pool">';
+ch.forEach(function(c,i){h+='<div class="chip" draggable="true" data-i="'+i+'">'+c[1]+"</div>"});
+h+='</div><div class="doc" id="sl">';
+Object.keys(LAB).forEach(function(k){h+='<div class="slot" data-k="'+k+'"><b>'+LAB[k]+'</b><span class="ph">suelta aquí</span></div>'});
+$("stage").innerHTML=h+"</div>";
+function upd(){$("pg").textContent="✔ "+ok+"/8   ✖ "+bad}
+function fin1(m){if(done)return;done=true;clr();var p=ok*10-bad*3+(ok==8?Math.floor(S.left/3):0);result(p,m+" Aciertos: "+ok+"/8 · Fallos: "+bad+".")}
+function place(i,slot){
+if(done||slot.classList.contains("fill")||i==null)return;
+var c=ch[i],el=document.querySelector('.chip[data-i="'+i+'"]');if(!el)return;
+if(c[0]===slot.getAttribute("data-k")){ok++;slot.classList.add("fill");slot.innerHTML="<b>"+LAB[c[0]]+"</b><span>"+c[1]+"</span>";el.remove();sel=null;snd(600+ok*40,.1);say("😃","¡Correcto!");upd();if(ok==8)fin1("¡Pedido clasificado!")}
+else{bad++;slot.classList.remove("shake");void slot.offsetWidth;slot.classList.add("shake");snd(200,.2);say("😬","Ahí no va. ¿A qué parte del pedido pertenece ese dato?");upd()}
+}
+$("stage").onclick=function(e){var c=e.target.closest(".chip"),s=e.target.closest(".slot");
+if(c){document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel")});sel=c.getAttribute("data-i");c.classList.add("sel")}
+else if(s&&sel!==null){place(sel,s)}};
+$("stage").ondragstart=function(e){var c=e.target.closest(".chip");if(c){sel=c.getAttribute("data-i");e.dataTransfer.setData("text",sel)}};
+$("stage").ondragover=function(e){if(e.target.closest(".slot"))e.preventDefault()};
+$("stage").ondrop=function(e){var s=e.target.closest(".slot");if(s){e.preventDefault();place(e.dataTransfer.getData("text")||sel,s)}};
+upd();timer(90,$("tm"),function(){fin1("⏰ ¡Se acabó el tiempo!")});
+}
+
+/* PRUEBA 2: relámpago */
+function l2(){
+var C=shuf([
+["🔢 Número de orden",1,"El número de orden identifica el pedido."],
+["📅 Fecha de expedición",1,"Es el día en que se emite el pedido."],
+["🏢 CIF del comprador",1,"Forma parte de los datos del comprador."],
+["💶 Precio unitario de cada artículo",1,"Va en la relación de artículos."],
+["💳 Forma de pago",1,"Es una condición comercial."],
+["🏭 Datos del vendedor",1,"Siempre hay que identificar al vendedor."],
+["📝 Nº del presupuesto previo",1,"Va en las referencias del pedido."],
+["🛒 Cantidad de cada artículo",1,"Va en la relación de artículos."],
+["🎨 Color favorito del comprador",0,"Nada que ver con el pedido. Sobra."],
+["🚛 Foto del camión de reparto",0,"No es un dato del pedido. Sobra."],
+["🏠 Dirección de entrega igual al domicilio",0,"Solo se indica si es distinta al domicilio social."],
+["📄 Nº de albarán",0,"El albarán lo emite el proveedor después, no va en el pedido."],
+["✍️ Firma de “recibí”",0,"Es del albarán, no del pedido."],
+["🧾 Nº de factura",0,"La factura llega más tarde, no va en el pedido."]
+]).slice(0,12),n=0,p=0,combo=0,ok=0,lock=true,tt=null;
+$("stage").innerHTML='<div class="top"><span id="cn"></span><span id="cm"></span></div><div class="pb"><i id="tb" style="width:100%"></i></div><div class="cardq" id="cq"></div><div class="row"><button class="btn" id="yes">✅ Va en el pedido</button><button class="btn alt" id="no">🗑️ Sobra</button></div><p class="mu" style="color:var(--mu);font-size:.85rem">Teclado: ← sobra · → va en el pedido</p>';
+function next(){
+if(n>=C.length){document.onkeydown=null;result(p,"Acertaste "+ok+" de "+C.length+".");return}
+lock=false;var c=C[n];$("cq").className="cardq";$("cq").textContent=c[0];$("cn").textContent="Carta "+(n+1)+"/"+C.length;$("cm").textContent=combo>1?"🔥 Combo x"+combo:"";
+var b=$("tb");b.style.transition="none";b.style.width="100%";void b.offsetWidth;b.style.transition="width 5s linear";b.style.width="0%";
+tt=setTimeout(function(){ans(null)},5000)}
+function ans(v){
+if(lock)return;lock=true;clearTimeout(tt);var b=$("tb");b.style.width=getComputedStyle(b).width;b.style.transition="none";
+var c=C[n],right=(v===!!c[1]);
+if(right){combo++;ok++;p+=10+Math.min(combo-1,4)*2;snd(500+combo*60,.1);$("cq").className="cardq ok";say("😃","<b>¡Bien!</b> "+c[2])}
+else{combo=0;snd(200,.25);$("cq").className="cardq ko";say(v===null?"⏰":"😬",(v===null?"<b>¡Tarde!</b> ":"<b>Ups.</b> ")+c[2])}
+$("cm").textContent=combo>1?"🔥 Combo x"+combo:"";n++;setTimeout(next,1200)}
+$("yes").onclick=function(){ans(true)};$("no").onclick=function(){ans(false)};
+document.onkeydown=function(e){if(e.key==="ArrowRight")ans(true);if(e.key==="ArrowLeft")ans(false)};
+next();
+}
+
+/* PRUEBA 3: cazar errores */
+function l3(){
+var P=[
+{o:{orden:null,comprador:"Bodegas Rio S.L. · Calle Rioja 17",articulos:"30005432 · Tapones corcho GS · cantidad: — · 0,50 €/ud"},bad:["orden","comprador","articulos"],w:{orden:"Falta el número de orden.",comprador:"Faltan el CIF, el CP, la provincia y el país.",articulos:"Falta la cantidad solicitada."}},
+{o:{entrega:"Almacén 2, Pol. Ind. Sur, 26006 Logroño",refs:"Presupuesto nº 10.001 · pedido por correo a Dña. Carmen"},bad:[],w:{},note:"Estaba completo. La entrega en un almacén distinto SÍ se indica, y las referencias están bien."},
+{o:{fecha:null,refs:null,condiciones:"Pago a 60 días"},bad:["fecha","refs","condiciones"],w:{fecha:"Falta la fecha de expedición.",refs:"Faltan las referencias (presupuesto previo, medio y persona).",condiciones:"Faltan descuentos, embalajes y transporte; solo hay plazo de pago."}}];
+var j=0,tot=0,sel,done;
+function round(){
+sel={};done=false;
+$("stage").innerHTML='<div class="top"><span>Pedido '+(j+1)+"/3</span><span id=\"tm\"></span></div><p>Marca los recuadros <b>vacíos o incompletos</b> (puede que no haya ninguno). Acierto +10 · marcar uno correcto −5 · error sin detectar −5 · pedido perfecto sin marcar +15.</p><div class=\"doc\" id=\"dc\">"+mk(P[j].o)+'</div><button class="btn big" id="sb">Enviar revisión 📨</button><div id="fb"></div>';
+say("🕵️","¡Rápido! No te digo cuántos errores hay.");
+$("dc").onclick=function(e){var b=e.target.closest(".blk");if(!b||done)return;var k=b.getAttribute("data-k");sel[k]=!sel[k];b.classList.toggle("sel",!!sel[k])};
+$("sb").onclick=grade;timer(30,$("tm"),grade);
+}
+function grade(){
+if(done)return;done=true;clr();var r=P[j],p=0,list="",flagged=0;
+document.querySelectorAll(".blk").forEach(function(b){var k=b.getAttribute("data-k"),isB=r.bad.indexOf(k)>-1,s=!!sel[k];b.classList.remove("sel");
+if(s)flagged++;
+if(isB&&s){p+=10;b.classList.add("ok")}else if(isB){p-=5;b.classList.add("ko")}else if(s){p-=5;b.classList.add("ko")}});
+if(!r.bad.length&&!flagged)p+=15;
+r.bad.forEach(function(k){list+="<li><b>"+LAB[k].slice(3)+":</b> "+r.w[k]+"</li>"});
+tot+=p;say(p>=20?"😎":"😅","Esta revisión: "+p+" puntos.");
+$("sb").classList.add("hid");
+$("fb").innerHTML='<div class="fb">'+(list?"<ul>"+list+"</ul>":"")+(r.note?"<p>"+r.note+"</p>":"")+'</div><button class="btn big" id="n3">'+(j<2?"Siguiente pedido →":"Terminar prueba →")+"</button>";
+$("n3").onclick=function(){if(j<2){j++;round()}else result(tot,"Cazaerrores terminado.")};
+}
+round();
+}
+
+/* PRUEBA 4: llamada */
+function l4(){
+var Q=[
+{v:"Don Tapón, dígame. ¿Quién llama y con qué datos de empresa?",o:["Soy María, de Bodegas Rio S.L., CIF B-09853344, Calle Rioja 17, Logroño.","Soy un cliente, ya me conocerá.","Bodegas Rio… el CIF ahora no lo recuerdo."],ok:"Datos del comprador completos, ¡perfecto!",ko:"Necesito los datos completos del comprador: razón social, CIF y dirección."},
+{v:"¿Qué número de orden y fecha pongo al pedido?",o:["Pedido nº 3001/2020, de hoy, 01/08/2020.","Sin número, ya lo buscaréis vosotros.","Poned la fecha que queráis."],ok:"Anotado: número de orden y fecha.",ko:"Sin número de orden y fecha no puedo identificar el pedido."},
+{v:"¿Viene de algún presupuesto vuestro?",o:["Sí, del presupuesto nº 10.001 que nos enviasteis.","Creo que alguien lo mencionó…","Sí, del albarán del mes pasado."],ok:"Referencia anotada.",ko:"Necesito la referencia del presupuesto para relacionarlo."},
+{v:"¿Qué artículos, cuántos y a qué precio?",o:["250 tapones GS (ref. 30005432) a 0,50 € y 1.505 EST (ref. 30005433) a 0,15 €.","Unos cuantos tapones, ya os diré.","Tapones, los más baratos que tengáis."],ok:"Artículos con referencia, cantidad y precio unitario. 👌",ko:"Necesito referencia, descripción, cantidad y precio unitario."},
+{v:"¿A qué dirección enviamos la mercancía?",o:["A nuestro domicilio, Calle Rioja 17: es la misma dirección.","Ya veremos cuando esté listo.","Enviadlo a vuestro propio almacén."],ok:"Entrega en el domicilio del comprador. Claro.",ko:"Sin saber dónde entregar no puedo enviar nada."},
+{v:"Por último: ¿condiciones de pago y de transporte?",o:["Descuento del 8 %, confirming a 60 días y portes y embalajes por nuestra cuenta.","Pagaremos cuando podamos.","Que el vendedor pague todo, ¿no?"],ok:"Condiciones comerciales cerradas. ¡Pedido anotado!",ko:"Necesito descuentos, forma de pago, embalajes y transporte."}
+],i=0,p=0,h=3,cur=[];
+$("stage").innerHTML='<div class="top"><span>📞 Llamada a Don Tapón</span><span id="hr"></span></div><div id="chat"></div><div id="opts"></div>';
+function hr(){$("hr").textContent="Paciencia: "+"❤️".repeat(h)+"🖤".repeat(3-h)}
+function add(c,t){var d=document.createElement("div");d.className="msg "+c;d.innerHTML=t;$("chat").appendChild(d);d.scrollIntoView({block:"nearest"})}
+function ask(){
+if(i>=Q.length){end(true);return}
+var q=Q[i];add("v","🧑‍🔧 "+q.v);
+cur=shuf(q.o.map(function(t,k){return [t,k===0]}));
+$("opts").innerHTML=cur.map(function(o,k){return '<button class="btn alt opt" data-k="'+k+'">'+o[0]+"</button>"}).join("");
+}
+function end(win){
+$("opts").innerHTML="";
+var bonus=win?h*5:0;
+result(p+bonus,win?"¡Pedido por teléfono completado con "+h+" ❤️ de paciencia!":"📵 Don Tapón se ha cansado y ha colgado.");
+}
+$("opts").onclick=function(e){
+var b=e.target.closest(".opt");if(!b)return;
+var o=cur[+b.getAttribute("data-k")],q=Q[i];
+$("opts").innerHTML="";add("u","🙋 "+o[0]);
+if(o[1]){p+=15;snd(700,.12);add("v","🧑‍🔧 😊 "+q.ok);say("😃","¡Buena respuesta!")}
+else{h--;hr();snd(200,.25);add("v","🧑‍🔧 😠 "+q.ko);say("😬","Esa no era la respuesta. ¡Cuidado, se acaba la paciencia!")}
+i++;
+if(h<=0)setTimeout(function(){end(false)},1200);else setTimeout(ask,1000);
+};
+say("📞","Eres María. Don Tapón te pregunta datos del pedido. ¡Elige bien las respuestas!");
+hr();ask();
+}
+
+var LV=[
+{t:"🖱️ Prueba 1: Clasifica los datos",d:"Tienes 90 segundos para colocar 8 datos en el elemento del pedido que les corresponde. Arrastra o toca.",say:"Primero lo básico: ¿sabes dónde va cada dato?",run:l1},
+{t:"⚡ Prueba 2: Relámpago",d:"Te van saliendo cartas, una a una. Tienes 5 segundos para decidir si ese dato <b>va en el pedido</b> o <b>sobra</b>. ¡Encadena aciertos para hacer combo!",say:"Reflejos: ¿va o sobra?",run:l2},
+{t:"⏱️ Prueba 3: Caza errores contrarreloj",d:"3 pedidos, 30 segundos cada uno. Sin pistas ni contador de errores, y alguno puede estar perfecto.",say:"Ahora sin red: revisa rápido y bien.",run:l3},
+{t:"📞 Prueba 4: La llamada",d:"Eres María, la técnica de compras. Don Tapón te pregunta por teléfono los datos del pedido. Elige tus respuestas y cuida su paciencia.",say:"La prueba final: pedido por teléfono.",run:l4}];
+function fin(){clr();$("game").classList.add("hid");$("end").classList.remove("hid");
+var s=S.pts>=290?3:S.pts>=180?2:1;
+$("stars").textContent="⭐".repeat(s)+"☆".repeat(3-s);$("final").textContent=S.name+": "+S.pts+" puntos";
+$("msg").textContent=s==3?"🏆 ¡Técnico/a de compras estrella!":s==2?"👍 ¡Muy bien! Casi perfecto.":"📚 Buen intento. ¡Repasa y vuelve a jugar!";confetti()}
+$("go").onclick=function(){S.name=$("nm").value.trim()||"Jugador/a";$("who").textContent="👤 "+S.name;S.pts=0;$("start").classList.add("hid");$("game").classList.remove("hid");intro(0)};
+$("again").onclick=function(){$("end").classList.add("hid");$("start").classList.remove("hid")};
+</script>
+</body>
+</html>
